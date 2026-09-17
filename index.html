@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Schoolfy — Digital Resources, Educational Materials & Templates</title>
+<meta name="description" content="Discover useful digital products, educational resources, worksheets, notes, templates, ebooks and more on Schoolfy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{
+    --ink:#1E242C;
+    --ink-soft:#5B6472;
+    --paper:#F5F6F8;
+    --paper-dim:#E9EBEF;
+    --line: rgba(30,36,44,0.13);
+    --navy:#2B3A4A;
+    --navy-2:#3D5266;
+    --gold:#4A72B0;
+    --gold-soft:#DCE6F5;
+    --teal:#57616E;
+    --teal-soft:#E4E6EA;
+    --card:#FFFFFF;
+    --shadow: 0 1px 2px rgba(30,36,44,0.06);
+  }
+  :root:not([data-theme="light"]) {
+    --ink:#1E242C; --ink-soft:#5B6472; --paper:#F5F6F8; --paper-dim:#E9EBEF; --line: rgba(30,36,44,0.13);
+    --card:#FFFFFF;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) {
+      --ink:#E7EAEF; --ink-soft:#AEB7C4; --paper:#12161C; --paper-dim:#1A1F27; --line: rgba(231,234,239,0.14);
+      --card:#1D222B; --gold-soft:#233350; --teal-soft:#242A33;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#E7EAEF; --ink-soft:#AEB7C4; --paper:#12161C; --paper-dim:#1A1F27; --line: rgba(231,234,239,0.14);
+    --card:#1D222B; --gold-soft:#233350; --teal-soft:#242A33;
+  }
+  html,body{background:var(--paper); color:var(--ink);}
+  body{font-family:'Inter',ui-sans-serif,system-ui,sans-serif; -webkit-font-smoothing:antialiased;}
+  .font-display{font-family:'Fraunces',ui-serif,Georgia,serif;}
+  .ink{color:var(--ink);} .ink-soft{color:var(--ink-soft);}
+  .bg-paper{background:var(--paper);} .bg-paper-dim{background:var(--paper-dim);}
+  .bg-card{background:var(--card);}
+  .border-line{border-color:var(--line);}
+  .text-navy{color:var(--navy-2);}
+  .bg-navy{background:var(--navy);}
+  .bg-navy-2{background:var(--navy-2);}
+  .text-gold{color:var(--gold);}
+  .bg-gold{background:var(--gold);}
+  .bg-gold-soft{background:var(--gold-soft);}
+  .text-teal{color:var(--teal);}
+  .bg-teal{background:var(--teal);}
+  .bg-teal-soft{background:var(--teal-soft);}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:8px;font-weight:600;font-size:.9rem;padding:.7rem 1.3rem;transition:transform .12s ease, opacity .12s ease;white-space:nowrap;}
+  .btn:active{transform:scale(0.98);}
+  .btn-primary{background:var(--navy); color:#F6F1E4;}
+  .btn-primary:hover{background:var(--navy-2);}
+  .btn-gold{background:var(--gold); color:#F5F8FC;}
+  .btn-gold:hover{opacity:.92;}
+  .btn-outline{border:1.5px solid var(--ink); color:var(--ink); background:transparent;}
+  .btn-outline:hover{background:var(--ink); color:var(--paper);}
+  .btn-ghost{color:var(--ink-soft); font-weight:600;}
+  .btn-ghost:hover{color:var(--ink);}
+  .btn-sm{padding:.45rem .9rem; font-size:.8rem;}
+  .btn-danger{background:transparent;color:#9c3b2e;border:1.5px solid #9c3b2e;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:10px;}
+  .rule{border-bottom:1px solid var(--line);}
+  .spec-row{display:flex; justify-content:space-between; padding:.55rem 0; border-bottom:1px dashed var(--line); font-size:.86rem;}
+  .spec-row:last-child{border-bottom:none;}
+  .eyebrow{font-family:'Fraunces',serif; font-style:italic; color:var(--gold); font-size:.95rem;}
+  input[type=text],input[type=email],input[type=password],input[type=tel],input[type=number],input[type=search],select,textarea{
+    width:100%; border:1.5px solid var(--line); background:var(--card); color:var(--ink); border-radius:8px; padding:.65rem .8rem; font-size:.92rem; outline:none;
+  }
+  input:focus,select:focus,textarea:focus{border-color:var(--navy-2); box-shadow:0 0 0 3px rgba(27,58,115,.12);}
+  .field-label{font-size:.8rem; font-weight:600; color:var(--ink-soft); margin-bottom:.3rem; display:block;}
+  a:focus-visible, button:focus-visible, input:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+  ::selection{background:var(--gold-soft);}
+  .star{color:var(--gold);}
+  .badge{font-size:.72rem; font-weight:700; padding:.2rem .5rem; border-radius:999px;}
+  .container-w{max-width:1200px; margin-left:auto; margin-right:auto; padding-left:1.25rem; padding-right:1.25rem;}
+  .scrollbar-none::-webkit-scrollbar{display:none;}
+  .prod-thumb{aspect-ratio:4/3; overflow:hidden; border-radius:8px 8px 0 0; position:relative; background:var(--paper-dim);}
+  .tab-btn.active{border-bottom:2px solid var(--navy-2); color:var(--ink); font-weight:700;}
+  .tab-btn{color:var(--ink-soft); font-weight:600; padding-bottom:.6rem; border-bottom:2px solid transparent;}
+  .nav-link{color:var(--ink-soft); font-weight:600; font-size:.92rem;}
+  .nav-link:hover, .nav-link.active{color:var(--ink);}
+  #toast{position:fixed; bottom:1.25rem; left:50%; transform:translateX(-50%) translateY(20px); opacity:0; background:var(--ink); color:var(--paper); padding:.7rem 1.1rem; border-radius:8px; font-size:.85rem; font-weight:600; transition:all .25s ease; z-index:200; pointer-events:none;}
+  #toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important; animation:none !important;} }
+</style>
+</head>
+<body class="bg-paper ink">
+<div id="app"></div>
+<div id="toast"></div>
+
+<script>
+/* ============================= DATA ============================= */
+const CATEGORIES = [
+  {slug:'teaching-resources', name:'Teaching Resources', icon:'📘', desc:'Classroom-ready material for every subject and grade.'},
+  {slug:'study-materials', name:'Study Materials', icon:'📚', desc:'Structured notes and revision material for exams.'},
+  {slug:'worksheets', name:'Worksheets', icon:'📝', desc:'Practice sheets for concept building and homework.'},
+  {slug:'notes-ebooks', name:'Notes & E-books', icon:'📖', desc:'Digital notes and e-books across subjects.'},
+  {slug:'question-papers', name:'Question Papers', icon:'🗂️', desc:'Previous-year and model question papers.'},
+  {slug:'lesson-plans', name:'Lesson Plans', icon:'🧭', desc:'Ready lesson plans to structure your teaching.'},
+  {slug:'templates', name:'Word & Excel Templates', icon:'📄', desc:'Editable templates for documents and spreadsheets.'},
+  {slug:'ppt-templates', name:'PowerPoint Templates', icon:'🖥️', desc:'Presentation templates for classrooms and offices.'},
+  {slug:'software-tools', name:'Software & Tools', icon:'🛠️', desc:'Small tools and utilities to support learning.'},
+  {slug:'other-digital', name:'Other Digital Products', icon:'🧩', desc:'Additional digital products from our sellers.'}
+];
+
+function img(seed, w=600, h=450){ return `https://picsum.photos/seed/${seed}/${w}/${h}`; }
+
+const PRODUCTS = [
+  {id:'p1', title:'Complete Class 10 Mathematics Notes', cat:'study-materials', seller:'MathMitra Store', price:149, mrp:299, rating:4.7, reviews:182, format:'PDF', size:'18 MB', version:'2.1', license:'Single-user license', desc:'A complete, chapter-wise revision guide for Class 10 Mathematics covering all major topics with solved examples and practice questions.', includes:['120-page PDF notes','Formula sheet','30 solved examples per chapter'], img: img('math10')},
+  {id:'p2', title:'Editable Lesson Plan Template Pack (Word)', cat:'lesson-plans', seller:'ClassCraft', price:99, mrp:199, rating:4.5, reviews:64, format:'DOCX', size:'2.4 MB', version:'1.4', license:'Single-user license', desc:'A ready-to-edit lesson plan template pack for primary and middle school teachers, built in Microsoft Word.', includes:['10 editable templates','Instructions guide'], img: img('lessonplan')},
+  {id:'p3', title:'Science Worksheet Bundle (Grades 6-8)', cat:'worksheets', seller:'BrightSheets', price:129, mrp:0, rating:4.6, reviews:97, format:'PDF', size:'34 MB', version:'3.0', license:'Classroom license', desc:'50+ printable science worksheets aligned with the Grade 6–8 curriculum, with an answer key included.', includes:['52 worksheets','Answer key','Printable A4 layout'], img: img('science-ws')},
+  {id:'p4', title:'CBSE Class 12 Physics Previous Papers (2015–2024)', cat:'question-papers', seller:'ExamVault', price:179, mrp:249, rating:4.8, reviews:210, format:'PDF', size:'21 MB', version:'2024', license:'Single-user license', desc:'A decade of CBSE Class 12 Physics board question papers with detailed, step-by-step solutions.', includes:['10 years of papers','Marking-scheme solutions'], img: img('physics-qp')},
+  {id:'p5', title:'Minimalist PowerPoint Template — Education', cat:'ppt-templates', seller:'SlideForge', price:79, mrp:0, rating:4.4, reviews:41, format:'PPTX', size:'8 MB', version:'1.0', license:'Single-user license', desc:'A clean, minimalist presentation template designed for teachers and trainers, with 24 editable slides.', includes:['24 slide layouts','Icon set','Editable color theme'], img: img('ppt-edu')},
+  {id:'p6', title:'School Fee Tracker — Excel Template', cat:'templates', seller:'SheetSmith', price:199, mrp:349, rating:4.3, reviews:29, format:'XLSX', size:'1.1 MB', version:'2.2', license:'Single-user license', desc:'An automated Excel template to track student fee payments, dues, and receipts for small schools and tutors.', includes:['Editable spreadsheet','Auto receipt sheet','Dashboard tab'], img: img('feetracker')},
+  {id:'p7', title:'English Grammar E-book for Beginners', cat:'notes-ebooks', seller:'LearnLeaf', price:0, mrp:0, rating:4.6, reviews:133, format:'EPUB / PDF', size:'6 MB', version:'1.3', license:'Single-user license', desc:'A beginner-friendly grammar e-book covering the fundamentals with practice exercises after each unit.', includes:['140-page e-book','Practice exercises'], img: img('grammar')},
+  {id:'p8', title:'Classroom Attendance & Grading Tool', cat:'software-tools', seller:'EduToolbox', price:349, mrp:499, rating:4.2, reviews:18, format:'ZIP (Windows)', size:'44 MB', version:'1.0', license:'Single-teacher license', desc:'A lightweight offline desktop tool for teachers to record attendance and calculate grades automatically.', includes:['Installer package','Setup guide'], img: img('gradetool')},
+  {id:'p9', title:'Primary School Activity Worksheets — Fun Pack', cat:'worksheets', seller:'BrightSheets', price:59, mrp:99, rating:4.5, reviews:88, format:'PDF', size:'27 MB', version:'1.2', license:'Classroom license', desc:'Colourful activity worksheets for primary school students including puzzles, tracing, and coloring pages.', includes:['40 activity pages'], img: img('primary-ws')},
+  {id:'p10', title:'History Notes: Modern India (Class 11-12)', cat:'study-materials', seller:'MathMitra Store', price:119, mrp:0, rating:4.4, reviews:52, format:'PDF', size:'14 MB', version:'1.1', license:'Single-user license', desc:'Concise, exam-focused notes on Modern Indian history for senior secondary students.', includes:['90-page notes PDF','Timeline chart'], img: img('history')},
+  {id:'p11', title:'Teacher Planner & Gradebook Template', cat:'teaching-resources', seller:'ClassCraft', price:89, mrp:149, rating:4.7, reviews:74, format:'XLSX / PDF', size:'3 MB', version:'2.0', license:'Single-user license', desc:'A weekly teacher planner and gradebook combo to plan lessons and track student performance in one place.', includes:['Weekly planner','Gradebook sheet','Printable version'], img: img('planner')},
+  {id:'p12', title:'Business Studies Question Bank (Class 12)', cat:'question-papers', seller:'ExamVault', price:139, mrp:199, rating:4.5, reviews:46, format:'PDF', size:'11 MB', version:'1.0', license:'Single-user license', desc:'A curated question bank with important short and long answer questions for board exam preparation.', includes:['300+ questions','Model answers'], img: img('bizqp')},
+];
+
+const REVIEWS = [
+  {name:'Ananya R.', role:'Class 10 Student', text:'The maths notes were exactly what I needed before my finals — clear and well organised.', rating:5},
+  {name:'Kabir Singh', role:'School Teacher, Pune', text:'The lesson plan templates saved me hours of preparation every week.', rating:5},
+  {name:'Meera Iyer', role:'Home Tutor', text:'Good quality worksheets at a fair price. Downloaded instantly after purchase.', rating:4},
+];
+
+const FAQS = {
+  buyers:[
+    {q:'What are digital products?', a:'Digital products are downloadable resources such as PDFs, notes, worksheets, templates and e-books that are delivered online instead of shipped physically.'},
+    {q:'How do I purchase a product?', a:'Add a product to your cart, proceed to checkout, and complete the payment step once payment processing is enabled.'},
+    {q:'Can I checkout without creating an account?', a:'Yes. Schoolfy is designed to support guest checkout so you are not required to register before buying.'},
+    {q:'How do I access my purchases?', a:'Once available, your purchases will appear under "My Downloads" in your buyer dashboard.'},
+    {q:'Can I download purchased products?', a:'Yes, purchased digital products will be available for download from your account once secure file delivery is connected.'},
+  ],
+  sellers:[
+    {q:'How can I become a seller?', a:'Fill out the seller registration form with your details and store information. Applications are reviewed before a store goes live.'},
+    {q:'How do I upload products?', a:'Once approved, you can add products from your seller dashboard, including files, pricing and descriptions.'},
+    {q:'How are seller earnings calculated?', a:'Earnings are calculated as your sale price minus the applicable platform commission, once commission settings are finalised.'},
+    {q:'How do payouts work?', a:'Payouts will be requested from your seller dashboard and processed once the payout system is connected to a payment partner.'},
+  ]
+};
+
+/* ============================= STATE ============================= */
+let CART = [];
+try{ CART = JSON.parse(localStorage.getItem('schoolfy_cart')||'[]'); }catch(e){ CART = []; }
+function saveCart(){ try{ localStorage.setItem('schoolfy_cart', JSON.stringify(CART)); }catch(e){} }
+function addToCart(id){
+  const existing = CART.find(c=>c.id===id);
+  if(existing) existing.qty += 1; else CART.push({id, qty:1});
+  saveCart(); updateCartCount(); showToast('Added to cart');
+}
+function removeFromCart(id){ CART = CART.filter(c=>c.id!==id); saveCart(); render(); updateCartCount(); }
+function cartItems(){ return CART.map(c=>({...PRODUCTS.find(p=>p.id===c.id), qty:c.qty})).filter(x=>x.id); }
+function cartTotal(){ return cartItems().reduce((s,i)=>s+i.price*i.qty,0); }
+function cartMrpTotal(){ return cartItems().reduce((s,i)=>s+(i.mrp||i.price)*i.qty,0); }
+
+let WISHLIST = [];
+try{ WISHLIST = JSON.parse(localStorage.getItem('schoolfy_wishlist')||'[]'); }catch(e){ WISHLIST=[]; }
+function toggleWishlist(id){
+  if(WISHLIST.includes(id)) WISHLIST = WISHLIST.filter(x=>x!==id); else WISHLIST.push(id);
+  try{localStorage.setItem('schoolfy_wishlist', JSON.stringify(WISHLIST));}catch(e){}
+  showToast(WISHLIST.includes(id)?'Added to wishlist':'Removed from wishlist');
+  render();
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+function updateCartCount(){
+  const el = document.getElementById('cart-count');
+  if(el) el.textContent = CART.reduce((s,c)=>s+c.qty,0);
+}
+
+function money(n){ return n===0 ? 'Free' : '₹' + n.toLocaleString('en-IN'); }
+function stars(rating){
+  const full = Math.round(rating);
+  return '★★★★★☆☆☆☆☆'.slice(5-full,10-full).split('').map(()=> '★').join('') + '<span class="ink-soft">' + '★★★★★'.slice(0,5-full).replace(/★/g,'☆') + '</span>';
+}
+function starsHtml(rating){
+  let out='';
+  for(let i=1;i<=5;i++){ out += `<span class="${i<=Math.round(rating)?'star':'ink-soft'}">★</span>`; }
+  return out;
+}
+
+/* ============================= ROUTER ============================= */
+const routes = {};
+function route(path, fn){ routes[path] = fn; }
+function navigate(hash){ location.hash = hash; }
+window.addEventListener('hashchange', render);
+window.addEventListener('DOMContentLoaded', render);
+
+function parseHash(){
+  const raw = location.hash.slice(1) || '/';
+  const [path, query] = raw.split('?');
+  const params = {};
+  if(query) query.split('&').forEach(kv=>{ const [k,v] = kv.split('='); params[decodeURIComponent(k)] = decodeURIComponent(v||''); });
+  return {path: path || '/', params};
+}
+
+function render(){
+  const {path, params} = parseHash();
+  const parts = path.split('/').filter(Boolean);
+  let view;
+  if(parts.length===0) view = pageHome();
+  else if(parts[0]==='products') view = pageProducts(params);
+  else if(parts[0]==='category' && parts[1]) view = pageCategory(parts[1], params);
+  else if(parts[0]==='product' && parts[1]) view = pageProductDetail(parts[1]);
+  else if(parts[0]==='cart') view = pageCart();
+  else if(parts[0]==='checkout') view = pageCheckout();
+  else if(parts[0]==='login') view = pageLogin();
+  else if(parts[0]==='register') view = pageRegister();
+  else if(parts[0]==='dashboard') view = pageBuyerDashboard(parts[1]||'overview');
+  else if(parts[0]==='sell') view = pageBecomeSeller();
+  else if(parts[0]==='sell-register') view = pageSellerRegister();
+  else if(parts[0]==='seller-dashboard') view = pageSellerDashboard(parts[1]||'overview');
+  else if(parts[0]==='store' && parts[1]) view = pageSellerStore(parts[1]);
+  else if(parts[0]==='admin') view = pageAdmin(parts[1]||'overview');
+  else if(parts[0]==='about') view = pageAbout();
+  else if(parts[0]==='contact') view = pageContact();
+  else if(parts[0]==='faq') view = pageFaq();
+  else if(parts[0]==='legal') view = pageLegal(parts[1]||'privacy');
+  else if(parts[0]==='search') view = pageSearch(params);
+  else view = page404();
+
+  document.getElementById('app').innerHTML = header(path) + `<main>${view}</main>` + footer();
+  window.scrollTo(0,0);
+  updateCartCount();
+  attachHandlers();
+}
+
+/* ============================= LAYOUT: HEADER / FOOTER ============================= */
+function navActive(path, target){ return path===target || path.startsWith(target+'/') ? 'active' : ''; }
+
+function header(path){
+  return `
+  <header class="border-b border-line bg-paper sticky top-0 z-50">
+    <div class="container-w flex items-center justify-between h-16 gap-4">
+      <a href="#/" class="flex items-baseline gap-1 shrink-0">
+        <span class="font-display text-2xl font-semibold ink">Schoolfy</span>
+        <span class="hidden sm:inline text-[11px] font-semibold text-gold tracking-wide">.in</span>
+      </a>
+      <nav class="hidden lg:flex items-center gap-6">
+        <a href="#/" class="nav-link ${navActive(path,'/')}">Home</a>
+        <a href="#/products" class="nav-link ${navActive(path,'/products')}">Digital Products</a>
+        <a href="#/category/study-materials" class="nav-link ${navActive(path,'/category')}">Categories</a>
+        <a href="#/sell" class="nav-link ${navActive(path,'/sell')}">Become a Seller</a>
+        <a href="#/about" class="nav-link ${navActive(path,'/about')}">About</a>
+        <a href="#/contact" class="nav-link ${navActive(path,'/contact')}">Contact</a>
+      </nav>
+      <form onsubmit="event.preventDefault(); const v=this.q.value.trim(); if(v) navigate('/search?q='+encodeURIComponent(v));" class="hidden md:flex items-center flex-1 max-w-xs">
+        <input name="q" type="search" placeholder="Search digital products..." class="!py-2 text-sm">
+      </form>
+      <div class="hidden md:flex items-center gap-3 shrink-0">
+        <a href="#/login" class="nav-link text-sm">Login</a>
+        <a href="#/register" class="btn btn-outline btn-sm">Register</a>
+        <a href="#/cart" class="relative flex items-center justify-center w-10 h-10 rounded-full hover:bg-paper-dim" aria-label="Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span id="cart-count" class="absolute -top-1 -right-1 bg-gold text-[10px] font-bold text-[#F5F8FC] rounded-full w-4 h-4 flex items-center justify-center">0</span>
+        </a>
+      </div>
+      <button id="mobile-menu-btn" class="lg:hidden w-9 h-9 flex items-center justify-center" aria-label="Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-line bg-paper">
+      <div class="container-w py-4 flex flex-col gap-1">
+        <form onsubmit="event.preventDefault(); const v=this.q.value.trim(); if(v) navigate('/search?q='+encodeURIComponent(v));" class="mb-2">
+          <input name="q" type="search" placeholder="Search digital products...">
+        </form>
+        <a href="#/" class="py-2 nav-link">Home</a>
+        <a href="#/products" class="py-2 nav-link">Digital Products</a>
+        <a href="#/category/study-materials" class="py-2 nav-link">Categories</a>
+        <a href="#/sell" class="py-2 nav-link">Become a Seller</a>
+        <a href="#/about" class="py-2 nav-link">About</a>
+        <a href="#/contact" class="py-2 nav-link">Contact</a>
+        <div class="h-px bg-[var(--line)] my-2"></div>
+        <a href="#/login" class="py-2 nav-link">Login</a>
+        <a href="#/register" class="py-2 nav-link">Register</a>
+        <a href="#/cart" class="py-2 nav-link">Cart</a>
+      </div>
+    </div>
+  </header>`;
+}
+
+function footer(){
+  return `
+  <footer class="bg-navy text-[#EDEAE0] mt-20">
+    <div class="container-w py-14 grid grid-cols-2 md:grid-cols-5 gap-8">
+      <div class="col-span-2">
+        <div class="font-display text-2xl mb-3">Schoolfy</div>
+        <p class="text-sm text-[#B8C0D6] max-w-xs">Digital Resources. Smarter Learning. A marketplace for educational and digital products built for teachers, students and independent creators.</p>
+        <div class="flex gap-3 mt-5">
+          ${['𝕏','in','ig','yt'].map(s=>`<a href="#" class="w-9 h-9 rounded-full border border-[#3C4A6B] flex items-center justify-center text-xs hover:bg-[#1B3A73]" aria-label="social">${s}</a>`).join('')}
+        </div>
+      </div>
+      <div>
+        <div class="font-semibold mb-3 text-sm">Company</div>
+        <ul class="space-y-2 text-sm text-[#B8C0D6]">
+          <li><a href="#/about" class="hover:text-white">About</a></li>
+          <li><a href="#/contact" class="hover:text-white">Contact</a></li>
+          <li><a href="#/faq" class="hover:text-white">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-semibold mb-3 text-sm">Marketplace</div>
+        <ul class="space-y-2 text-sm text-[#B8C0D6]">
+          <li><a href="#/products" class="hover:text-white">Digital Products</a></li>
+          <li><a href="#/category/study-materials" class="hover:text-white">Categories</a></li>
+          <li><a href="#/sell" class="hover:text-white">Become a Seller</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-semibold mb-3 text-sm">Legal</div>
+        <ul class="space-y-2 text-sm text-[#B8C0D6]">
+          <li><a href="#/legal/privacy" class="hover:text-white">Privacy Policy</a></li>
+          <li><a href="#/legal/terms" class="hover:text-white">Terms & Conditions</a></li>
+          <li><a href="#/legal/refund" class="hover:text-white">Refund Policy</a></li>
+          <li><a href="#/legal/seller-terms" class="hover:text-white">Seller Terms</a></li>
+          <li><a href="#/legal/license" class="hover:text-white">License Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-[#243358] py-5 text-center text-xs text-[#8792AE]">© Schoolfy. All rights reserved.</div>
+  </footer>`;
+}
+
+function attachHandlers(){
+  const btn = document.getElementById('mobile-menu-btn');
+  if(btn) btn.onclick = ()=> document.getElementById('mobile-menu').classList.toggle('hidden');
+}
+
+/* ============================= SHARED COMPONENTS ============================= */
+function discountPct(price, mrp){ return mrp && mrp>price ? Math.round((1-price/mrp)*100) : 0; }
+
+function productCard(p){
+  const disc = discountPct(p.price, p.mrp);
+  return `
+  <div class="card overflow-hidden flex flex-col group">
+    <a href="#/product/${p.id}" class="prod-thumb block">
+      <img src="${p.img}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" loading="lazy">
+      ${disc? `<span class="badge bg-teal text-white absolute top-2 left-2">${disc}% OFF</span>`:''}
+      <button onclick="event.preventDefault(); toggleWishlist('${p.id}')" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/90 flex items-center justify-center text-sm ${WISHLIST.includes(p.id)?'text-red-500':'text-[#333]'}" aria-label="Wishlist">♥</button>
+    </a>
+    <div class="p-4 flex flex-col gap-1.5 flex-1">
+      <span class="text-[11px] font-semibold text-navy">${CATEGORIES.find(c=>c.slug===p.cat)?.name || ''}</span>
+      <a href="#/product/${p.id}" class="font-semibold text-sm leading-snug ink hover:underline">${p.title}</a>
+      <p class="text-xs ink-soft line-clamp-2">${p.desc}</p>
+      <div class="text-xs ink-soft">by <a href="#/store/${encodeURIComponent(p.seller)}" class="hover:underline text-navy">${p.seller}</a></div>
+      <div class="flex items-center gap-1 text-xs">${starsHtml(p.rating)} <span class="ink-soft">${p.rating} (${p.reviews})</span></div>
+      <div class="flex items-baseline gap-2 mt-1">
+        <span class="font-display text-lg font-semibold">${money(p.price)}</span>
+        ${p.mrp && p.mrp>p.price ? `<span class="text-xs ink-soft line-through">₹${p.mrp}</span>`:''}
+      </div>
+      <div class="flex gap-2 mt-2">
+        <a href="#/product/${p.id}" class="btn btn-outline btn-sm flex-1">View</a>
+        <button onclick="addToCart('${p.id}')" class="btn btn-primary btn-sm flex-1">Add to Cart</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function productGrid(list){
+  if(list.length===0) return `<div class="text-center py-16 ink-soft">No products found. Try adjusting your filters.</div>`;
+  return `<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">${list.map(productCard).join('')}</div>`;
+}
+
+function sectionHeading(eyebrow, title, sub){
+  return `<div class="mb-8 max-w-2xl">
+    ${eyebrow? `<div class="eyebrow mb-2">${eyebrow}</div>`:''}
+    <h2 class="font-display text-3xl font-semibold ink">${title}</h2>
+    ${sub? `<p class="ink-soft mt-2">${sub}</p>`:''}
+  </div>`;
+}
+
+/* ============================= PAGES ============================= */
+function pageHome(){
+  const featured = PRODUCTS.slice(0,8);
+  const popular = [...PRODUCTS].sort((a,b)=>b.reviews-a.reviews).slice(0,4);
+  return `
+  <section class="border-b border-line">
+    <div class="container-w py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <div class="eyebrow mb-4">Digital Resources. Smarter Learning.</div>
+        <h1 class="font-display text-4xl md:text-5xl font-semibold leading-[1.1] ink">Discover digital resources that make learning easier</h1>
+        <p class="ink-soft mt-5 text-lg max-w-md">Find ready-to-use educational resources, templates, notes, worksheets, ebooks and digital tools created for teachers, students and professionals.</p>
+        <form onsubmit="event.preventDefault(); const v=this.q.value.trim(); if(v) navigate('/search?q='+encodeURIComponent(v));" class="mt-7 flex gap-2 max-w-md">
+          <input name="q" type="search" placeholder="Search digital products..." class="!py-3">
+          <button class="btn btn-primary shrink-0">Search</button>
+        </form>
+        <div class="flex flex-wrap gap-3 mt-6">
+          <a href="#/products" class="btn btn-gold">Explore Products</a>
+          <a href="#/sell" class="btn btn-outline">Become a Seller</a>
+        </div>
+      </div>
+      <div class="relative">
+        <div class="grid grid-cols-2 gap-4">
+          <img src="${img('hero1',400,520)}" class="rounded-lg object-cover w-full h-64 md:h-80" alt="Student studying with digital notes">
+          <img src="${img('hero2',400,520)}" class="rounded-lg object-cover w-full h-40 md:h-52 mt-8" alt="Teacher preparing lesson materials">
+        </div>
+        <div class="absolute -bottom-6 left-6 card px-4 py-3 shadow-md hidden sm:block">
+          <div class="text-xs ink-soft">Instant delivery</div>
+          <div class="font-display text-lg">Download right after purchase</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-w py-16">
+    ${sectionHeading('Browse by category','Featured categories','Find exactly the kind of resource you need.')}
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+      ${CATEGORIES.map(c=>`
+        <a href="#/category/${c.slug}" class="card p-5 hover:border-[var(--navy-2)] transition-colors">
+          <div class="text-2xl mb-3">${c.icon}</div>
+          <div class="font-semibold text-sm ink">${c.name}</div>
+          <div class="text-xs ink-soft mt-1 line-clamp-2">${c.desc}</div>
+        </a>`).join('')}
+    </div>
+  </section>
+
+  <section class="bg-paper-dim border-y border-line">
+    <div class="container-w py-16">
+      ${sectionHeading('Hand-picked','Featured products','A selection of quality resources from our sellers.')}
+      ${productGrid(featured)}
+      <div class="text-center mt-8"><a href="#/products" class="btn btn-outline">View all products</a></div>
+    </div>
+  </section>
+
+  <section class="container-w py-16">
+    ${sectionHeading('Trending this week','Popular products')}
+    ${productGrid(popular)}
+  </section>
+
+  <section class="container-w py-16">
+    ${sectionHeading('','Why choose Schoolfy?')}
+    <div class="grid md:grid-cols-4 gap-5">
+      ${[
+        {t:'Instant Digital Access', d:'Get access to your resource right after purchase, with no waiting.', i:'⚡'},
+        {t:'Quality Digital Resources', d:'Resources are organised by category so you can find what you actually need.', i:'✔'},
+        {t:'Secure Payments', d:'A dedicated, secure checkout flow designed for digital purchases.', i:'🔒'},
+        {t:'Independent Creators', d:'Products come from teachers and independent creators, not just large publishers.', i:'✎'},
+      ].map(f=>`<div class="card p-6">
+        <div class="w-10 h-10 rounded-full bg-teal-soft text-teal flex items-center justify-center mb-4">${f.i}</div>
+        <div class="font-semibold ink mb-1">${f.t}</div>
+        <div class="text-sm ink-soft">${f.d}</div>
+      </div>`).join('')}
+    </div>
+  </section>
+
+  <section class="bg-navy text-[#EDEAE0]">
+    <div class="container-w py-16 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <div class="eyebrow mb-3" style="color:var(--gold)">For creators</div>
+        <h2 class="font-display text-3xl font-semibold">Turn your knowledge into digital products</h2>
+        <p class="text-[#C6CDE2] mt-4 max-w-md">Create, upload and sell your digital products on Schoolfy. Build your own store and reach customers looking for useful educational and digital resources.</p>
+        <a href="#/sell" class="btn btn-gold mt-6">Become a Seller</a>
+      </div>
+      <div class="grid grid-cols-3 gap-4 text-center">
+        ${[['Register','Create your seller account'],['Upload','Add your digital products'],['Sell','Reach buyers and earn']].map(([t,d],i)=>`
+          <div class="border border-[#33447A] rounded-lg p-5">
+            <div class="font-display text-2xl text-gold mb-2">${i+1}</div>
+            <div class="font-semibold text-sm">${t}</div>
+            <div class="text-xs text-[#B8C0D6] mt-1">${d}</div>
+          </div>`).join('')}
+      </div>
+    </div>
+  </section>
+
+  <section class="container-w py-16">
+    ${sectionHeading('','How Schoolfy works')}
+    <div class="grid md:grid-cols-3 gap-5">
+      ${[['Discover','Browse categories or search for the exact resource you need.'],['Purchase','Add products to your cart and check out securely.'],['Download','Access your purchase instantly from your dashboard.']].map(([t,d],i)=>`
+        <div class="card p-6 relative">
+          <div class="font-display text-3xl text-gold mb-3">${i+1}</div>
+          <div class="font-semibold ink mb-1">${t}</div>
+          <div class="text-sm ink-soft">${d}</div>
+        </div>`).join('')}
+    </div>
+  </section>
+
+  <section class="bg-paper-dim border-y border-line">
+    <div class="container-w py-16">
+      ${sectionHeading('','What customers say')}
+      <div class="grid md:grid-cols-3 gap-5">
+        ${REVIEWS.map(r=>`
+          <div class="card p-6">
+            <div class="flex gap-1 mb-3">${starsHtml(r.rating)}</div>
+            <p class="ink-soft text-sm mb-4">"${r.text}"</p>
+            <div class="font-semibold text-sm">${r.name}</div>
+            <div class="text-xs ink-soft">${r.role}</div>
+          </div>`).join('')}
+      </div>
+    </div>
+  </section>
+
+  <section class="container-w py-16">
+    <div class="card p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6 bg-gold-soft border-0">
+      <div>
+        <h2 class="font-display text-2xl font-semibold ink">Get new digital resources & offers</h2>
+        <p class="ink-soft text-sm mt-1">Occasional updates on new products. No spam.</p>
+      </div>
+      <form onsubmit="event.preventDefault(); showToast('Subscribed — thank you!'); this.reset();" class="flex gap-2 w-full md:w-auto">
+        <input type="email" required placeholder="Enter your email" class="min-w-[220px]">
+        <button class="btn btn-primary shrink-0">Subscribe</button>
+      </form>
+    </div>
+  </section>
+  `;
+}
+
+function pageProducts(params){
+  let list = [...PRODUCTS];
+  const q = (params.q||'').toLowerCase();
+  if(q) list = list.filter(p=>p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q));
+  if(params.cat) list = list.filter(p=>p.cat===params.cat);
+  if(params.sort==='price-asc') list.sort((a,b)=>a.price-b.price);
+  else if(params.sort==='price-desc') list.sort((a,b)=>b.price-a.price);
+  else if(params.sort==='rating') list.sort((a,b)=>b.rating-a.rating);
+  else if(params.sort==='popular') list.sort((a,b)=>b.reviews-a.reviews);
+
+  return `
+  <section class="container-w py-10">
+    <h1 class="font-display text-3xl font-semibold ink mb-2">Digital Products</h1>
+    <p class="ink-soft mb-8">${list.length} products found${params.cat? ' in '+(CATEGORIES.find(c=>c.slug===params.cat)?.name||''):''}</p>
+    <div class="grid md:grid-cols-[240px_1fr] gap-8">
+      ${filterSidebar(params)}
+      <div>
+        <div class="flex items-center justify-between mb-5 gap-3 flex-wrap">
+          <form onsubmit="event.preventDefault(); const v=this.q.value.trim(); navigate('/products'+(v?('?q='+encodeURIComponent(v)):''));" class="flex-1 min-w-[200px] max-w-sm">
+            <input name="q" type="search" value="${params.q||''}" placeholder="Search within results...">
+          </form>
+          <select onchange="navigate('/products?'+new URLSearchParams({...${JSON.stringify(params)}, sort:this.value}).toString())" class="max-w-[180px]">
+            <option value="">Sort by: Newest</option>
+            <option value="popular" ${params.sort==='popular'?'selected':''}>Popular</option>
+            <option value="price-asc" ${params.sort==='price-asc'?'selected':''}>Price: Low to High</option>
+            <option value="price-desc" ${params.sort==='price-desc'?'selected':''}>Price: High to Low</option>
+            <option value="rating" ${params.sort==='rating'?'selected':''}>Highest Rated</option>
+          </select>
+        </div>
+        ${productGrid(list)}
+        ${pagination()}
+      </div>
+    </div>
+  </section>`;
+}
+
+function filterSidebar(params){
+  return `
+  <aside class="space-y-6">
+    <div class="card p-4">
+      <div class="font-semibold text-sm mb-3">Category</div>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#/products" class="${!params.cat?'font-semibold text-navy':'ink-soft hover:text-navy'}">All Categories</a></li>
+        ${CATEGORIES.map(c=>`<li><a href="#/category/${c.slug}" class="${params.cat===c.slug?'font-semibold text-navy':'ink-soft hover:text-navy'}">${c.name}</a></li>`).join('')}
+      </ul>
+    </div>
+    <div class="card p-4">
+      <div class="font-semibold text-sm mb-3">Price</div>
+      <div class="space-y-2 text-sm ink-soft">
+        <label class="flex items-center gap-2"><input type="checkbox">Free</label>
+        <label class="flex items-center gap-2"><input type="checkbox">Under ₹100</label>
+        <label class="flex items-center gap-2"><input type="checkbox">₹100 – ₹250</label>
+        <label class="flex items-center gap-2"><input type="checkbox">Above ₹250</label>
+      </div>
+    </div>
+    <div class="card p-4">
+      <div class="font-semibold text-sm mb-3">Rating</div>
+      <div class="space-y-2 text-sm ink-soft">
+        ${[4,3,2].map(r=>`<label class="flex items-center gap-2"><input type="checkbox">${starsHtml(r)} & up</label>`).join('')}
+      </div>
+    </div>
+  </aside>`;
+}
+
+function pagination(){
+  return `<div class="flex items-center justify-center gap-2 mt-10 text-sm">
+    <button class="btn btn-outline btn-sm">Prev</button>
+    <button class="btn btn-primary btn-sm">1</button>
+    <button class="btn btn-outline btn-sm">2</button>
+    <button class="btn btn-outline btn-sm">3</button>
+    <button class="btn btn-outline btn-sm">Next</button>
+  </div>`;
+}
+
+function pageCategory(slug, params){
+  const cat = CATEGORIES.find(c=>c.slug===slug) || CATEGORIES[0];
+  const list = PRODUCTS.filter(p=>p.cat===cat.slug);
+  return `
+  <section class="bg-paper-dim border-b border-line">
+    <div class="container-w py-12">
+      <div class="text-4xl mb-3">${cat.icon}</div>
+      <h1 class="font-display text-3xl font-semibold ink">${cat.name}</h1>
+      <p class="ink-soft mt-2 max-w-xl">${cat.desc}</p>
+      <p class="text-sm ink-soft mt-3">${list.length} products in this category</p>
+    </div>
+  </section>
+  <section class="container-w py-10">
+    <div class="grid md:grid-cols-[240px_1fr] gap-8">
+      ${filterSidebar({cat:cat.slug})}
+      <div>
+        <div class="flex items-center justify-between mb-5">
+          <form onsubmit="event.preventDefault(); const v=this.q.value.trim(); if(v) navigate('/products?q='+encodeURIComponent(v)+'&cat=${cat.slug}');" class="max-w-sm flex-1">
+            <input name="q" type="search" placeholder="Search in ${cat.name}...">
+          </form>
+          <select onchange="navigate('/products?cat=${cat.slug}&sort='+this.value)" class="max-w-[180px] ml-3">
+            <option value="">Sort by: Newest</option>
+            <option value="popular">Popular</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Highest Rated</option>
+          </select>
+        </div>
+        ${productGrid(list)}
+        ${pagination()}
+      </div>
+    </div>
+  </section>`;
+}
+
+function pageProductDetail(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  if(!p) return page404();
+  const related = PRODUCTS.filter(x=>x.cat===p.cat && x.id!==p.id).slice(0,4);
+  const disc = discountPct(p.price,p.mrp);
+  return `
+  <section class="container-w py-10">
+    <div class="text-xs ink-soft mb-6">
+      <a href="#/" class="hover:underline">Home</a> / <a href="#/category/${p.cat}" class="hover:underline">${CATEGORIES.find(c=>c.slug===p.cat)?.name}</a> / <span class="ink">${p.title}</span>
+    </div>
+    <div class="grid md:grid-cols-2 gap-10">
+      <div>
+        <div class="rounded-lg overflow-hidden border border-line">
+          <img src="${p.img}" alt="${p.title}" class="w-full object-cover aspect-[4/3]">
+        </div>
+        <div class="mt-4 bg-teal-soft text-teal text-sm rounded-md p-3 font-medium">This is a digital product. No physical item will be shipped.</div>
+      </div>
+      <div>
+        <span class="text-xs font-semibold text-navy">${CATEGORIES.find(c=>c.slug===p.cat)?.name}</span>
+        <h1 class="font-display text-3xl font-semibold ink mt-1">${p.title}</h1>
+        <div class="flex items-center gap-3 mt-3 text-sm">
+          <span class="flex gap-0.5">${starsHtml(p.rating)}</span>
+          <span class="ink-soft">${p.rating} · ${p.reviews} reviews</span>
+          <span class="ink-soft">· by <a href="#/store/${encodeURIComponent(p.seller)}" class="text-navy hover:underline">${p.seller}</a></span>
+        </div>
+        <div class="flex items-baseline gap-3 mt-5">
+          <span class="font-display text-3xl font-semibold">${money(p.price)}</span>
+          ${p.mrp && p.mrp>p.price? `<span class="ink-soft line-through">₹${p.mrp}</span><span class="badge bg-teal text-white">${disc}% OFF</span>`:''}
+        </div>
+        <p class="ink-soft mt-5">${p.desc}</p>
+        <div class="mt-6">
+          <div class="font-semibold text-sm mb-2">What's included</div>
+          <ul class="text-sm ink-soft space-y-1 list-disc list-inside">${p.includes.map(i=>`<li>${i}</li>`).join('')}</ul>
+        </div>
+        <div class="mt-6 card p-4">
+          <div class="spec-row"><span class="ink-soft">File format</span><span class="font-medium">${p.format}</span></div>
+          <div class="spec-row"><span class="ink-soft">File size</span><span class="font-medium">${p.size}</span></div>
+          <div class="spec-row"><span class="ink-soft">Version</span><span class="font-medium">${p.version}</span></div>
+          <div class="spec-row"><span class="ink-soft">License</span><span class="font-medium">${p.license}</span></div>
+          <div class="spec-row"><span class="ink-soft">Requirements</span><span class="font-medium">A PDF/document reader compatible with the file format above</span></div>
+        </div>
+        <div class="flex gap-3 mt-6">
+          <button onclick="addToCart('${p.id}')" class="btn btn-outline flex-1">Add to Cart</button>
+          <button onclick="addToCart('${p.id}'); navigate('/checkout')" class="btn btn-primary flex-1">Buy Now</button>
+          <button onclick="toggleWishlist('${p.id}')" class="btn btn-outline w-12 !px-0" aria-label="Wishlist">${WISHLIST.includes(p.id)?'♥':'♡'}</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-14 grid md:grid-cols-3 gap-10">
+      <div class="md:col-span-2">
+        <h2 class="font-display text-xl font-semibold mb-4">Customer reviews</h2>
+        <div class="space-y-5">
+          ${REVIEWS.map(r=>`
+            <div class="rule pb-5">
+              <div class="flex gap-1 mb-1">${starsHtml(r.rating)}</div>
+              <p class="text-sm ink-soft">"${r.text}"</p>
+              <div class="text-xs font-semibold mt-2">${r.name} <span class="ink-soft font-normal">— ${r.role}</span></div>
+            </div>`).join('')}
+        </div>
+      </div>
+      <div>
+        <h2 class="font-display text-xl font-semibold mb-4">Seller information</h2>
+        <div class="card p-4">
+          <div class="font-semibold text-sm">${p.seller}</div>
+          <div class="text-xs ink-soft mt-1">Independent creator on Schoolfy</div>
+          <a href="#/store/${encodeURIComponent(p.seller)}" class="btn btn-outline btn-sm mt-3 w-full">Visit Store</a>
+        </div>
+      </div>
+    </div>
+
+    ${related.length? `<div class="mt-14">${sectionHeading('','Related products')}${productGrid(related)}</div>` : ''}
+  </section>`;
+}
+
+function pageCart(){
+  const items = cartItems();
+  return `
+  <section class="container-w py-12">
+    <h1 class="font-display text-3xl font-semibold ink mb-8">Your Cart</h1>
+    ${items.length===0 ? `
+      <div class="text-center py-16">
+        <p class="ink-soft mb-4">Your cart is empty.</p>
+        <a href="#/products" class="btn btn-primary">Browse products</a>
+      </div>` : `
+    <div class="grid md:grid-cols-[1fr_320px] gap-10">
+      <div class="space-y-4">
+        ${items.map(i=>`
+          <div class="card p-4 flex gap-4 items-center">
+            <img src="${i.img}" class="w-20 h-16 object-cover rounded-md" alt="${i.title}">
+            <div class="flex-1 min-w-0">
+              <a href="#/product/${i.id}" class="font-semibold text-sm hover:underline block truncate">${i.title}</a>
+              <div class="text-xs ink-soft">Sold by ${i.seller}</div>
+              <div class="text-xs ink-soft mt-1">Qty: ${i.qty}</div>
+            </div>
+            <div class="text-right">
+              <div class="font-semibold">${money(i.price*i.qty)}</div>
+              ${i.mrp>i.price? `<div class="text-xs ink-soft line-through">₹${i.mrp*i.qty}</div>`:''}
+            </div>
+            <button onclick="removeFromCart('${i.id}')" class="text-xs text-red-600 font-semibold ml-2">Remove</button>
+          </div>`).join('')}
+      </div>
+      <div class="card p-6 h-fit">
+        <div class="font-semibold mb-4">Order Summary</div>
+        <div class="spec-row"><span class="ink-soft">Subtotal</span><span>${money(cartMrpTotal())}</span></div>
+        <div class="spec-row"><span class="ink-soft">Discount</span><span class="text-teal">− ${money(cartMrpTotal()-cartTotal())}</span></div>
+        <div class="spec-row font-semibold text-base"><span>Total</span><span>${money(cartTotal())}</span></div>
+        <a href="#/checkout" class="btn btn-primary w-full mt-4">Proceed to Checkout</a>
+        <a href="#/products" class="btn btn-ghost w-full mt-1 text-center">Continue shopping</a>
+      </div>
+    </div>`}
+  </section>`;
+}
+
+function pageCheckout(){
+  const items = cartItems();
+  return `
+  <section class="container-w py-12">
+    <h1 class="font-display text-3xl font-semibold ink mb-2">Checkout</h1>
+    <p class="ink-soft mb-8">Digital products are delivered by download — no shipping address is required for delivery.</p>
+    <div class="mb-8 card p-4 flex flex-wrap items-center justify-between gap-3 bg-gold-soft border-0">
+      <div class="text-sm font-medium">Already have an account? <a href="#/login" class="text-navy underline">Login</a></div>
+      <button class="btn btn-outline btn-sm" onclick="showToast('Continuing as guest')">Continue as Guest</button>
+    </div>
+    <form onsubmit="event.preventDefault(); showToast('This is a UI preview — payment integration is not yet active.');" class="grid md:grid-cols-[1fr_340px] gap-10">
+      <div class="space-y-8">
+        <div>
+          <h2 class="font-semibold mb-4">Customer Information</h2>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div><label class="field-label">Full name</label><input required type="text" placeholder="Your full name"></div>
+            <div><label class="field-label">Email</label><input required type="email" placeholder="you@example.com"></div>
+            <div><label class="field-label">Mobile number</label><input required type="tel" placeholder="+91 98765 43210"></div>
+          </div>
+        </div>
+        <div>
+          <h2 class="font-semibold mb-4">Billing Information</h2>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="sm:col-span-2"><label class="field-label">Address</label><input type="text" placeholder="Street address"></div>
+            <div><label class="field-label">City</label><input type="text" placeholder="City"></div>
+            <div><label class="field-label">State</label><input type="text" placeholder="State"></div>
+            <div><label class="field-label">Postal code</label><input type="text" placeholder="PIN code"></div>
+            <div><label class="field-label">Country</label><input type="text" value="India"></div>
+          </div>
+        </div>
+        <div>
+          <h2 class="font-semibold mb-4">Payment</h2>
+          <div class="card p-5 text-sm ink-soft">
+            <div class="flex items-center gap-2 font-semibold text-ink mb-2">🔒 Secure Payment</div>
+            <p>A payment gateway (e.g. Razorpay) will be integrated here in a future phase. No real payment is processed in this preview.</p>
+          </div>
+        </div>
+        <button class="btn btn-primary w-full">Place Order</button>
+      </div>
+      <div class="card p-6 h-fit">
+        <div class="font-semibold mb-4">Order Summary</div>
+        <div class="space-y-3 mb-4 max-h-64 overflow-y-auto">
+          ${items.map(i=>`<div class="flex justify-between text-sm"><span class="ink-soft truncate pr-2">${i.title} × ${i.qty}</span><span class="shrink-0">${money(i.price*i.qty)}</span></div>`).join('') || '<div class="text-sm ink-soft">No items in cart.</div>'}
+        </div>
+        <div class="spec-row"><span class="ink-soft">Subtotal</span><span>${money(cartMrpTotal())}</span></div>
+        <div class="spec-row"><span class="ink-soft">Discount</span><span class="text-teal">− ${money(cartMrpTotal()-cartTotal())}</span></div>
+        <div class="spec-row"><span class="ink-soft">Taxes</span><span>Calculated at next phase</span></div>
+        <div class="spec-row font-semibold text-base"><span>Total</span><span>${money(cartTotal())}</span></div>
+      </div>
+    </form>
+  </section>`;
+}
+
+function authShell(title, sub, body){
+  return `
+  <section class="container-w py-16 max-w-md">
+    <h1 class="font-display text-3xl font-semibold ink mb-2">${title}</h1>
+    <p class="ink-soft mb-8">${sub}</p>
+    ${body}
+  </section>`;
+}
+
+function pageLogin(){
+  return authShell('Log in to Schoolfy','Access your buyer or seller account.', `
+    <form onsubmit="event.preventDefault(); showToast('Login is a UI preview — authentication is not yet connected.');" class="space-y-4">
+      <div><label class="field-label">Email</label><input required type="email" placeholder="you@example.com"></div>
+      <div><label class="field-label">Password</label><input required type="password" placeholder="••••••••"></div>
+      <div class="flex items-center justify-between text-sm">
+        <label class="flex items-center gap-2 ink-soft"><input type="checkbox">Remember me</label>
+        <a href="#" class="text-navy hover:underline">Forgot password?</a>
+      </div>
+      <button class="btn btn-primary w-full">Login</button>
+      <p class="text-sm ink-soft text-center">Don't have an account? <a href="#/register" class="text-navy hover:underline">Register</a></p>
+    </form>`);
+}
+
+function pageRegister(){
+  return authShell('Create your account','Join Schoolfy to buy or sell digital products.', `
+    <form onsubmit="event.preventDefault(); showToast('Registration is a UI preview — accounts are not yet created.');" class="space-y-4">
+      <div><label class="field-label">Name</label><input required type="text" placeholder="Your full name"></div>
+      <div><label class="field-label">Email</label><input required type="email" placeholder="you@example.com"></div>
+      <div><label class="field-label">Mobile</label><input required type="tel" placeholder="+91 98765 43210"></div>
+      <div><label class="field-label">Password</label><input required type="password" placeholder="Create a password"></div>
+      <div><label class="field-label">Confirm password</label><input required type="password" placeholder="Confirm your password"></div>
+      <button class="btn btn-primary w-full">Register</button>
+      <p class="text-sm ink-soft text-center">Already have an account? <a href="#/login" class="text-navy hover:underline">Login</a></p>
+    </form>`);
+}
+
+function dashboardShell(activeTab, tabs, basePath, content){
+  return `
+  <section class="container-w py-10">
+    <div class="grid md:grid-cols-[220px_1fr] gap-8">
+      <aside class="card p-3 h-fit space-y-1">
+        ${tabs.map(t=>`<a href="#/${basePath}/${t.slug}" class="block px-3 py-2 rounded-md text-sm font-medium ${t.slug===activeTab? 'bg-navy text-[#F6F1E4]':'ink-soft hover:bg-paper-dim'}">${t.label}</a>`).join('')}
+      </aside>
+      <div>${content}</div>
+    </div>
+  </section>`;
+}
+
+function pageBuyerDashboard(tab){
+  const tabs = [
+    {slug:'overview', label:'Profile'},
+    {slug:'orders', label:'My Orders'},
+    {slug:'downloads', label:'My Downloads'},
+    {slug:'purchased', label:'Purchased Products'},
+    {slug:'wishlist', label:'Wishlist'},
+    {slug:'reviews', label:'Reviews'},
+    {slug:'settings', label:'Account Settings'},
+  ];
+  let content = '';
+  if(tab==='overview'){
+    content = `<h1 class="font-display text-2xl font-semibold mb-4">Profile</h1>
+    <div class="card p-6 grid sm:grid-cols-2 gap-4 text-sm">
+      <div><div class="field-label">Name</div><div>Demo Buyer</div></div>
+      <div><div class="field-label">Email</div><div>buyer@example.com</div></div>
+      <div><div class="field-label">Mobile</div><div>+91 90000 00000</div></div>
+      <div><div class="field-label">Member since</div><div>Sample account</div></div>
+    </div>`;
+  } else if(tab==='orders'){
+    content = `<h1 class="font-display text-2xl font-semibold mb-4">My Orders</h1>${ordersTable([
+      {id:'#SF1042', product:'Complete Class 10 Mathematics Notes', amount:149, status:'Completed', date:'12 Sep 2026'},
+      {id:'#SF1039', product:'Science Worksheet Bundle', amount:129, status:'Completed', date:'02 Sep 2026'},
+    ])}`;
+  } else if(tab==='downloads'){
+    content = `<h1 class="font-display text-2xl font-semibold mb-4">My Downloads</h1>
+    <p class="ink-soft mb-4 text-sm">Secure file delivery will be connected in a future phase. Sample entries shown below.</p>
+    <div class="space-y-3">${PRODUCTS.slice(0,2).map(p=>`<div class="card p-4 flex items-center justify-between"><span class="font-medium text-sm">${p.title}</span><button class="btn btn-outline btn-sm" onclick="showToast('Download will be available once file delivery is connected.')">Download</button></div>`).join('')}</div>`;
+  } else if(tab==='purchased'){
+    content = `<h1 class="font-display text-2xl font-semibold mb-4">Purchased Products</h1>${productGrid(PRODUCTS.slice(0,2))}`;
+  } else if(tab==='wishlist'){
+    const items = PRODUCTS.filter(p=>WISHLIST.includes(p.id));
+    content = `<h1 class="font-display text-2xl font-semibold mb-4">Wishlist</h1>${items.length? productGrid(items) : '<p class="ink-soft text-sm">Nothing in your wishlist yet.</p>'}`;
+  } else if(tab==='reviews'){
+    content = `<h1 class="font-display text-2xl font-semibold mb-4">My Reviews</h1>
+    <div class="card p-5"><div class="flex gap-1 mb-1">${starsHtml(5)}</div><p class="text-sm ink-soft">"Very helpful notes, well structured."</p><div class="text-xs ink-soft mt-1">on Complete Class 10 Mathematics Notes</div></div>`;
+  } else if(tab==='settings'){
+    content = `<h1 class="font-display text-2xl font-semibold mb-4">Account Settings</h1>
+    <form onsubmit="event.preventDefault(); showToast('Settings saved (preview only).')" class="card p-6 space-y-4 max-w-md">
+      <div><label class="field-label">Name</label><input type="text" value="Demo Buyer"></div>
+      <div><label class="field-label">Email</label><input type="email" value="buyer@example.com"></div>
+      <div><label class="field-label">New password</label><input type="password" placeholder="Leave blank to keep current password"></div>
+      <button class="btn btn-primary">Save changes</button>
+    </form>`;
+  }
+  return dashboardShell(tab, tabs, 'dashboard', content);
+}
+
+function ordersTable(rows){
+  return `<div class="card overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead><tr class="text-left ink-soft border-b border-line">
+        <th class="p-3 font-medium">Order ID</th><th class="p-3 font-medium">Product</th><th class="p-3 font-medium">Amount</th><th class="p-3 font-medium">Status</th><th class="p-3 font-medium">Date</th>
+      </tr></thead>
+      <tbody>${rows.map(r=>`<tr class="border-b border-line last:border-0">
+        <td class="p-3 font-medium">${r.id}</td><td class="p-3">${r.product}</td><td class="p-3">${money(r.amount)}</td>
+        <td class="p-3"><span class="badge bg-teal-soft text-teal">${r.status}</span></td><td class="p-3 ink-soft">${r.date}</td>
+      </tr>`).join('')}</tbody>
+    </table></div>`;
+}
+
+function pageBecomeSeller(){
+  return `
+  <section class="bg-navy text-[#EDEAE0]">
+    <div class="container-w py-16 text-center">
+      <div class="eyebrow mb-3" style="color:var(--gold)">For creators & educators</div>
+      <h1 class="font-display text-4xl font-semibold">Sell your digital products on Schoolfy</h1>
+      <p class="text-[#C6CDE2] max-w-xl mx-auto mt-4">Create your own store, upload useful resources, and reach students and teachers looking for exactly what you make.</p>
+      <a href="#/sell-register" class="btn btn-gold mt-6">Register as Seller</a>
+    </div>
+  </section>
+  <section class="container-w py-16">
+    ${sectionHeading('','What you get as a seller')}
+    <div class="grid md:grid-cols-3 gap-5">
+      ${[
+        ['Your own store','Create a branded storefront for your products.'],
+        ['Upload digital products','Add PDFs, templates, worksheets and more.'],
+        ['Reach customers','Get discovered by buyers searching your category.'],
+        ['Track orders','See every order for your products in one place.'],
+        ['Track sales & earnings','Monitor gross sales, commission and net earnings.'],
+        ['Request payouts','Request payouts once the payout system goes live.'],
+      ].map(([t,d])=>`<div class="card p-6"><div class="font-semibold ink mb-1">${t}</div><div class="text-sm ink-soft">${d}</div></div>`).join('')}
+    </div>
+    <div class="text-center mt-10"><a href="#/sell-register" class="btn btn-primary">Register as Seller</a></div>
+  </section>`;
+}
+
+function pageSellerRegister(){
+  return `
+  <section class="container-w py-14 max-w-2xl">
+    <h1 class="font-display text-3xl font-semibold ink mb-2">Seller Registration</h1>
+    <p class="ink-soft mb-8">Tell us about you and your store. Applications are reviewed before your store goes live.</p>
+    <form onsubmit="event.preventDefault(); document.getElementById('seller-status').classList.remove('hidden'); this.querySelector('button').setAttribute('disabled','');" class="space-y-6">
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div><label class="field-label">Full name</label><input required type="text"></div>
+        <div><label class="field-label">Email</label><input required type="email"></div>
+        <div><label class="field-label">Mobile</label><input required type="tel"></div>
+        <div><label class="field-label">Password</label><input required type="password"></div>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div><label class="field-label">Store name</label><input required type="text" placeholder="e.g. BrightSheets"></div>
+        <div><label class="field-label">Business information</label><input type="text" placeholder="Individual / Business name (optional)"></div>
+      </div>
+      <div><label class="field-label">Store description</label><textarea rows="3" placeholder="What kind of products will you sell?"></textarea></div>
+      <div><label class="field-label">Address</label><input type="text"></div>
+      <label class="flex items-start gap-2 text-sm ink-soft"><input required type="checkbox" class="mt-1">I agree to the <a href="#/legal/seller-terms" class="text-navy underline">Seller Terms</a> and <a href="#/legal/terms" class="text-navy underline">Terms & Conditions</a>.</label>
+      <button class="btn btn-primary">Submit Application</button>
+      <div id="seller-status" class="hidden card p-4 bg-gold-soft border-0 text-sm font-medium">Application submitted — status: <span class="badge bg-gold text-[#F5F8FC]">Pending Approval</span>. This is a UI concept only; real approval is not yet active.</div>
+    </form>
+  </section>`;
+}
+
+function pageSellerDashboard(tab){
+  const tabs = [
+    {slug:'overview', label:'Dashboard'},
+    {slug:'products', label:'Products'},
+    {slug:'add-product', label:'Add Product'},
+    {slug:'orders', label:'Orders'},
+    {slug:'earnings', label:'Earnings'},
+    {slug:'payouts', label:'Payouts'},
+  ];
+  let content='';
+  if(tab==='overview'){
+    content = `<h1 class="font-display text-2xl font-semibold mb-4">Seller Dashboard</h1>
+    <div class="grid sm:grid-cols-3 md:grid-cols-5 gap-4 mb-8">
+      ${[['Total Sales','₹18,420'],['Orders','142'],['Earnings','₹15,890'],['Pending Payout','₹2,300'],['Products','9']].map(([t,v])=>`
+        <div class="card p-4"><div class="text-xs ink-soft">${t}</div><div class="font-display text-xl font-semibold mt-1">${v}</div></div>`).join('')}
+    </div>
+    <p class="text-xs ink-soft">Figures shown are sample data for UI demonstration only.</p>`;
+  } else if(tab==='products'){
+    content = `<div class="flex items-center justify-between mb-4"><h1 class="font-display text-2xl font-semibold">Products</h1><a href="#/seller-dashboard/add-product" class="btn btn-primary btn-sm">Add Product</a></div>
+    <div class="card overflow-x-auto"><table class="w-full text-sm">
+      <thead><tr class="text-left ink-soft border-b border-line"><th class="p-3">Product</th><th class="p-3">Status</th><th class="p-3">Price</th><th class="p-3">Actions</th></tr></thead>
+      <tbody>${PRODUCTS.slice(0,5).map((p,i)=>`<tr class="border-b border-line last:border-0">
+        <td class="p-3 font-medium">${p.title}</td>
+        <td class="p-3"><span class="badge ${i%3==0?'bg-gold-soft text-[#2A4A7A]':'bg-teal-soft text-teal'}">${i%3==0?'Pending Approval':'Published'}</span></td>
+        <td class="p-3">${money(p.price)}</td>
+        <td class="p-3 flex gap-2"><button class="btn btn-outline btn-sm" onclick="navigate('/product/${p.id}')">View</button><button class="btn btn-outline btn-sm" onclick="showToast('Edit form preview')">Edit</button><button class="btn btn-danger btn-sm" onclick="showToast('Delete preview only')">Delete</button></td>
+      </tr>`).join('')}</tbody>
+    </table></div>`;
+  } else if(tab==='add-product'){
+    content = `<h1 class="font-display text-2xl font-semibold mb-4">Add Product</h1>
+    <form onsubmit="event.preventDefault(); showToast('Product saved as draft (preview only).')" class="card p-6 space-y-5 max-w-2xl">
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div><label class="field-label">Product name</label><input required type="text"></div>
+        <div><label class="field-label">Category</label><select>${CATEGORIES.map(c=>`<option>${c.name}</option>`).join('')}</select></div>
+        <div><label class="field-label">Price (₹)</label><input type="number" min="0"></div>
+        <div><label class="field-label">Sale price (₹)</label><input type="number" min="0"></div>
+        <div><label class="field-label">File format</label><input type="text" placeholder="e.g. PDF"></div>
+        <div><label class="field-label">File size</label><input type="text" placeholder="e.g. 12 MB"></div>
+        <div><label class="field-label">Version</label><input type="text" placeholder="e.g. 1.0"></div>
+        <div><label class="field-label">License</label><input type="text" placeholder="e.g. Single-user license"></div>
+      </div>
+      <div><label class="field-label">Description</label><textarea rows="4"></textarea></div>
+      <div><label class="field-label">Tags</label><input type="text" placeholder="comma, separated, tags"></div>
+      <div>
+        <label class="field-label">Product image</label>
+        <div class="border-2 border-dashed border-line rounded-lg p-8 text-center text-sm ink-soft">Drag and drop an image here, or click to browse</div>
+      </div>
+      <div>
+        <label class="field-label">Digital file upload</label>
+        <div class="border-2 border-dashed border-line rounded-lg p-8 text-center text-sm ink-soft">Drag and drop your product file here, or click to browse<br><span class="text-xs">File storage is not yet connected — this is a UI preview.</span></div>
+      </div>
+      <div class="flex gap-3">
+        <button type="submit" class="btn btn-outline">Save as Draft</button>
+        <button type="button" onclick="showToast('Submitted for approval (preview only).')" class="btn btn-primary">Submit for Approval</button>
+      </div>
+    </form>`;
+  } else if(tab==='orders'){
+    content = `<h1 class="font-display text-2xl font-semibold mb-4">Orders</h1><div class="card overflow-x-auto"><table class="w-full text-sm">
+      <thead><tr class="text-left ink-soft border-b border-line"><th class="p-3">Order ID</th><th class="p-3">Product</th><th class="p-3">Customer</th><th class="p-3">Amount</th><th class="p-3">Status</th><th class="p-3">Date</th></tr></thead>
+      <tbody>${[
+        ['#SF2041','Complete Class 10 Mathematics Notes','Ananya R.',149,'Completed','12 Sep 2026'],
+        ['#SF2038','Science Worksheet Bundle','Kabir S.',129,'Completed','09 Sep 2026'],
+        ['#SF2033','Lesson Plan Template Pack','Meera I.',99,'Refunded','01 Sep 2026'],
+      ].map(r=>`<tr class="border-b border-line last:border-0"><td class="p-3 font-medium">${r[0]}</td><td class="p-3">${r[1]}</td><td class="p-3">${r[2]}</td><td class="p-3">${money(r[3])}</td><td class="p-3"><span class="badge ${r[4]==='Refunded'?'bg-red-100 text-red-700':'bg-teal-soft text-teal'}">${r[4]}</span></td><td class="p-3 ink-soft">${r[5]}</td></tr>`).join('')}</tbody>
+    </table></div>`;
+  } else if(tab==='earnings'){
+    content = `<h1 class="font-display text-2xl font-semibold mb-4">Earnings</h1>
+    <div class="grid sm:grid-cols-2 gap-4">
+      ${[['Gross sales','₹18,420'],['Platform commission','₹2,763'],['Net earnings','₹15,657'],['Available balance','₹13,357'],['Pending balance','₹2,300']].map(([t,v])=>`
+        <div class="card p-4"><div class="text-xs ink-soft">${t}</div><div class="font-display text-xl font-semibold mt-1">${v}</div></div>`).join('')}
+    </div>
+    <p class="text-xs ink-soft mt-4">Sample figures — commission and settlement logic will be finalised with the backend.</p>`;
+  } else if(tab==='payouts'){
+    content = `<h1 class="font-display text-2xl font-semibold mb-4">Payouts</h1>
+    <div class="card p-6 mb-6 flex items-center justify-between flex-wrap gap-4">
+      <div><div class="text-xs ink-soft">Available balance</div><div class="font-display text-2xl font-semibold">₹13,357</div></div>
+      <button onclick="showToast('Payout requests are not yet connected to a real payment partner.')" class="btn btn-primary">Request Payout</button>
+    </div>
+    <div class="card overflow-x-auto"><table class="w-full text-sm">
+      <thead><tr class="text-left ink-soft border-b border-line"><th class="p-3">Amount</th><th class="p-3">Status</th><th class="p-3">Requested</th></tr></thead>
+      <tbody><tr class="border-b border-line"><td class="p-3">₹5,000</td><td class="p-3"><span class="badge bg-teal-soft text-teal">Processed</span></td><td class="p-3 ink-soft">28 Aug 2026</td></tr>
+      <tr><td class="p-3">₹2,300</td><td class="p-3"><span class="badge bg-gold-soft text-[#2A4A7A]">Pending</span></td><td class="p-3 ink-soft">10 Sep 2026</td></tr></tbody>
+    </table></div>`;
+  }
+  return dashboardShell(tab, tabs, 'seller-dashboard', content);
+}
+
+function pageSellerStore(name){
+  const sellerProducts = PRODUCTS.filter(p=>p.seller===decodeURIComponent(name));
+  const displayName = decodeURIComponent(name);
+  return `
+  <section class="bg-paper-dim border-b border-line">
+    <div class="container-w py-12 flex flex-col md:flex-row items-center gap-6">
+      <div class="w-24 h-24 rounded-full bg-navy text-[#F6F1E4] flex items-center justify-center font-display text-3xl">${displayName.charAt(0)}</div>
+      <div class="flex-1 text-center md:text-left">
+        <h1 class="font-display text-2xl font-semibold ink">${displayName}</h1>
+        <p class="ink-soft mt-1 max-w-xl">An independent creator on Schoolfy, offering quality digital resources for teachers and students.</p>
+        <div class="flex items-center justify-center md:justify-start gap-4 mt-3 text-sm ink-soft">
+          <span>${sellerProducts.length || PRODUCTS.length} products</span>
+          <span class="flex items-center gap-1">${starsHtml(4.6)} 4.6</span>
+        </div>
+      </div>
+      <button class="btn btn-outline" onclick="showToast('Following stores will be available soon.')">Follow Store</button>
+    </div>
+  </section>
+  <section class="container-w py-10">
+    <form onsubmit="event.preventDefault()" class="max-w-sm mb-6"><input type="search" placeholder="Search this store..."></form>
+    ${productGrid(sellerProducts.length? sellerProducts : PRODUCTS.slice(0,4))}
+  </section>`;
+}
+
+function adminCard(t,v){ return `<div class="card p-4"><div class="text-xs ink-soft">${t}</div><div class="font-display text-xl font-semibold mt-1">${v}</div></div>`; }
+
+function pageAdmin(tab){
+  const tabs = [
+    {slug:'overview', label:'Overview'},
+    {slug:'sellers', label:'Seller Management'},
+    {slug:'products', label:'Product Management'},
+    {slug:'orders', label:'Orders'},
+    {slug:'payouts', label:'Payouts'},
+    {slug:'users', label:'Users'},
+    {slug:'categories', label:'Categories'},
+    {slug:'coupons', label:'Coupons'},
+    {slug:'reviews', label:'Reviews'},
+    {slug:'settings', label:'Website Settings'},
+  ];
+  let content='';
+  if(tab==='overview'){
+    content = `<h1 class="font-display text-2xl font-semibold mb-4">Overview</h1>
+    <div class="grid sm:grid-cols-3 md:grid-cols-4 gap-4">
+      ${[['Total Users','1,240'],['Total Sellers','86'],['Total Products','412'],['Total Orders','3,018'],['Total Revenue','₹4,82,600'],['Pending Seller Applications','7'],['Pending Product Approvals','15'],['Pending Payouts','5']].map(([t,v])=>adminCard(t,v)).join('')}
+    </div>
+    <p class="text-xs ink-soft mt-4">All figures are sample data for this frontend preview.</p>`;
+  } else if(tab==='sellers'){
+    content = `<h1 class="font-display text-2xl font-semibold mb-4">Seller Management</h1>
+    <div class="card overflow-x-auto"><table class="w-full text-sm">
+      <thead><tr class="text-left ink-soft border-b border-line"><th class="p-3">Seller</th><th class="p-3">Status</th><th class="p-3">Actions</th></tr></thead>
+      <tbody>${['BrightSheets','ClassCraft','MathMitra Store','SlideForge (pending)'].map(s=>`<tr class="border-b border-line last:border-0">
+        <td class="p-3 font-medium">${s.replace(' (pending)','')}</td>
+        <td class="p-3"><span class="badge ${s.includes('pending')?'bg-gold-soft text-[#2A4A7A]':'bg-teal-soft text-teal'}">${s.includes('pending')?'Pending Approval':'Active'}</span></td>
+        <td class="p-3 flex gap-2"><button class="btn btn-outline btn-sm" onclick="showToast('Approve preview')">Approve</button><button class="btn btn-danger btn-sm" onclick="showToast('Reject preview')">Reject</button><button class="btn btn-outline btn-sm" onclick="showToast('Suspend preview')">Suspend</button></td>
+      </tr>`).join('')}</tbody></table></div>`;
+  } else if(tab==='products'){
+    content = `<h1 class="font-display text-2xl font-semibold mb-4">Product Management</h1>
+    <div class="flex gap-2 mb-4 text-sm">${['All','Pending','Published','Rejected'].map((s,i)=>`<button class="tab-btn ${i===0?'active':''}">${s}</button>`).join('')}</div>
+    <div class="card overflow-x-auto"><table class="w-full text-sm">
+      <thead><tr class="text-left ink-soft border-b border-line"><th class="p-3">Product</th><th class="p-3">Seller</th><th class="p-3">Status</th><th class="p-3">Actions</th></tr></thead>
+      <tbody>${PRODUCTS.slice(0,6).map((p,i)=>`<tr class="border-b border-line last:border-0"><td class="p-3 font-medium">${p.title}</td><td class="p-3">${p.seller}</td>
+      <td class="p-3"><span class="badge ${i%4==0?'bg-gold-soft text-[#2A4A7A]':'bg-teal-soft text-teal'}">${i%4==0?'Pending':'Published'}</span></td>
+      <td class="p-3 flex gap-2"><button class="btn btn-outline btn-sm" onclick="showToast('Approve preview')">Approve</button><button class="btn btn-danger btn-sm" onclick="showToast('Reject preview')">Reject</button></td></tr>`).join('')}</tbody></table></div>`;
+  } else if(tab==='orders'){
+    content = `<h1 class="font-display text-2xl font-semibold mb-4">Orders</h1>${ordersTable([
+      {id:'#SF2041', product:'Complete Class 10 Mathematics Notes', amount:149, status:'Paid', date:'12 Sep 2026'},
+      {id:'#SF2038', product:'Science Worksheet Bundle', amount:129, status:'Paid', date:'09 Sep 2026'},
+      {id:'#SF2033', product:'Lesson Plan Template Pack', amount:99, status:'Refunded', date:'01 Sep 2026'},
+    ])}`;
+  } else if(tab==='payouts'){
+    content = `<h1 class="font-display text-2xl font-semibold mb-4">Payouts</h1><div class="card overflow-x-auto"><table class="w-full text-sm">
+      <thead><tr class="text-left ink-soft border-b border-line"><th class="p-3">Seller</th><th class="p-3">Amount</th><th class="p-3">Status</th><th class="p-3">Requested</th></tr></thead>
+      <tbody><tr class="border-b border-line"><td class="p-3">BrightSheets</td><td class="p-3">₹5,000</td><td class="p-3"><span class="badge bg-gold-soft text-[#2A4A7A]">Pending</span></td><td class="p-3 ink-soft">10 Sep 2026</td></tr>
+      <tr><td class="p-3">ClassCraft</td><td class="p-3">₹3,200</td><td class="p-3"><span class="badge bg-teal-soft text-teal">Processed</span></td><td class="p-3 ink-soft">02 Sep 2026</td></tr></tbody></table></div>`;
+  } else if(tab==='users'){
+    content = `<h1 class="font-display text-2xl font-semibold mb-4">Users</h1>
+    <div class="flex gap-2 mb-4 text-sm">${['Buyers','Sellers'].map((s,i)=>`<button class="tab-btn ${i===0?'active':''}">${s}</button>`).join('')}</div>
+    <div class="card overflow-x-auto"><table class="w-full text-sm"><thead><tr class="text-left ink-soft border-b border-line"><th class="p-3">Name</th><th class="p-3">Email</th><th class="p-3">Status</th></tr></thead>
+    <tbody>${['Ananya R.','Kabir Singh','Meera Iyer'].map(n=>`<tr class="border-b border-line last:border-0"><td class="p-3">${n}</td><td class="p-3 ink-soft">${n.toLowerCase().replace(/[^a-z]/g,'')}@example.com</td><td class="p-3"><span class="badge bg-teal-soft text-teal">Active</span></td></tr>`).join('')}</tbody></table></div>`;
+  } else if(tab==='categories'){
+    content = `<div class="flex items-center justify-between mb-4"><h1 class="font-display text-2xl font-semibold">Categories</h1><button class="btn btn-primary btn-sm" onclick="showToast('Add category preview')">Add Category</button></div>
+    <div class="card overflow-x-auto"><table class="w-full text-sm"><thead><tr class="text-left ink-soft border-b border-line"><th class="p-3">Category</th><th class="p-3">Products</th><th class="p-3">Actions</th></tr></thead>
+    <tbody>${CATEGORIES.map(c=>`<tr class="border-b border-line last:border-0"><td class="p-3">${c.icon} ${c.name}</td><td class="p-3">${PRODUCTS.filter(p=>p.cat===c.slug).length}</td><td class="p-3"><button class="btn btn-outline btn-sm" onclick="showToast('Edit preview')">Edit</button></td></tr>`).join('')}</tbody></table></div>`;
+  } else if(tab==='coupons'){
+    content = `<div class="flex items-center justify-between mb-4"><h1 class="font-display text-2xl font-semibold">Coupons</h1><button class="btn btn-primary btn-sm" onclick="showToast('Add coupon preview')">Add Coupon</button></div>
+    <div class="card overflow-x-auto"><table class="w-full text-sm"><thead><tr class="text-left ink-soft border-b border-line"><th class="p-3">Code</th><th class="p-3">Discount</th><th class="p-3">Status</th></tr></thead>
+    <tbody><tr class="border-b border-line"><td class="p-3">WELCOME10</td><td class="p-3">10%</td><td class="p-3"><span class="badge bg-teal-soft text-teal">Active</span></td></tr>
+    <tr><td class="p-3">SCHOOLFY50</td><td class="p-3">₹50</td><td class="p-3"><span class="badge bg-gold-soft text-[#2A4A7A]">Expired</span></td></tr></tbody></table></div>`;
+  } else if(tab==='reviews'){
+    content = `<h1 class="font-display text-2xl font-semibold mb-4">Reviews</h1>
+    <div class="space-y-3">${REVIEWS.map(r=>`<div class="card p-4 flex items-center justify-between"><div><div class="flex gap-1 mb-1">${starsHtml(r.rating)}</div><div class="text-sm ink-soft">"${r.text}" — ${r.name}</div></div><button class="btn btn-danger btn-sm" onclick="showToast('Remove preview')">Remove</button></div>`).join('')}</div>`;
+  } else if(tab==='settings'){
+    content = `<h1 class="font-display text-2xl font-semibold mb-4">Website Settings</h1>
+    <form onsubmit="event.preventDefault(); showToast('Settings saved (preview only).')" class="space-y-6 max-w-xl">
+      ${[['Site name','Schoolfy'],['Contact information','support@schoolfy.in'],['Currency','INR (₹)'],['Commission settings','10% per sale (sample)'],['Email settings','Not yet connected'],['Social media','Add profile links'],['SEO settings','Meta title & description']].map(([l,v])=>`
+        <div><label class="field-label">${l}</label><input type="text" value="${v}"></div>`).join('')}
+      <button class="btn btn-primary">Save Settings</button>
+    </form>`;
+  }
+  return dashboardShell(tab, tabs, 'admin', content);
+}
+
+function pageAbout(){
+  return `
+  <section class="container-w py-16 max-w-3xl">
+    <h1 class="font-display text-4xl font-semibold ink mb-6">About Schoolfy</h1>
+    <p class="ink-soft mb-6">Schoolfy is being built as a marketplace for useful digital and educational resources — a place where teachers, students and independent creators can find and share ready-to-use materials.</p>
+    <div class="space-y-8 mt-10">
+      <div><h2 class="font-display text-xl font-semibold mb-2">Mission</h2><p class="ink-soft">To make useful educational and digital resources easy to discover, purchase and use, for both learners and the people creating those resources.</p></div>
+      <div><h2 class="font-display text-xl font-semibold mb-2">Vision</h2><p class="ink-soft">To become a trusted destination in India for digital learning resources, built on a foundation of quality and simplicity.</p></div>
+      <div><h2 class="font-display text-xl font-semibold mb-2">What Schoolfy offers</h2><p class="ink-soft">A structured marketplace covering notes, worksheets, lesson plans, templates, question papers, e-books and other digital products, organised by category for easy browsing.</p></div>
+      <div><h2 class="font-display text-xl font-semibold mb-2">Creator & seller ecosystem</h2><p class="ink-soft">Independent creators and educators can register as sellers, build a store, and offer their own digital products to buyers on the platform.</p></div>
+      <div><h2 class="font-display text-xl font-semibold mb-2">Customer-focused approach</h2><p class="ink-soft">Schoolfy is designed around clear browsing, transparent product information, and a straightforward buying experience.</p></div>
+    </div>
+  </section>`;
+}
+
+function pageContact(){
+  return `
+  <section class="container-w py-16 grid md:grid-cols-2 gap-12">
+    <div>
+      <h1 class="font-display text-3xl font-semibold ink mb-4">Contact Us</h1>
+      <p class="ink-soft mb-8">Have a question or feedback? Send us a message and we'll get back to you.</p>
+      <form onsubmit="event.preventDefault(); showToast('Message sent — we will get back to you soon.'); this.reset();" class="space-y-4 max-w-md">
+        <div><label class="field-label">Name</label><input required type="text"></div>
+        <div><label class="field-label">Email</label><input required type="email"></div>
+        <div><label class="field-label">Subject</label><input required type="text"></div>
+        <div><label class="field-label">Message</label><textarea required rows="5"></textarea></div>
+        <button class="btn btn-primary">Send Message</button>
+      </form>
+    </div>
+    <div class="card p-6 h-fit">
+      <h2 class="font-semibold mb-4">Contact Information</h2>
+      <div class="space-y-3 text-sm ink-soft">
+        <div><span class="font-medium ink">Email:</span> support@schoolfy.in <span class="text-xs">(placeholder)</span></div>
+        <div><span class="font-medium ink">Phone:</span> +91 00000 00000 <span class="text-xs">(placeholder)</span></div>
+        <div><span class="font-medium ink">Address:</span> To be added <span class="text-xs">(placeholder)</span></div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function pageFaq(){
+  function faqBlock(title, items){
+    return `<div class="mb-10">
+      <h2 class="font-display text-xl font-semibold mb-4">${title}</h2>
+      <div class="space-y-2">${items.map(f=>`
+        <details class="card p-4 group">
+          <summary class="font-medium cursor-pointer list-none flex justify-between items-center">${f.q}<span class="ink-soft group-open:rotate-45 transition-transform">+</span></summary>
+          <p class="ink-soft text-sm mt-3">${f.a}</p>
+        </details>`).join('')}</div>
+    </div>`;
+  }
+  return `<section class="container-w py-16 max-w-3xl">
+    <h1 class="font-display text-3xl font-semibold ink mb-10">Frequently Asked Questions</h1>
+    ${faqBlock('For Buyers', FAQS.buyers)}
+    ${faqBlock('For Sellers', FAQS.sellers)}
+  </section>`;
+}
+
+const LEGAL = {
+  privacy:{title:'Privacy Policy', body:`This Privacy Policy is a placeholder template describing how Schoolfy intends to handle information in the future. It outlines the general categories of information that may be collected (such as account details and usage data), how such information may be used to operate and improve the marketplace, and the general principles of data protection Schoolfy intends to follow. This document should be reviewed and customised with legal guidance before the platform's public launch.`},
+  terms:{title:'Terms & Conditions', body:`These Terms & Conditions are a placeholder template outlining the general basis on which buyers and sellers may use the Schoolfy marketplace, including acceptable use, account responsibilities, and the digital nature of products sold. This is general template content and must be reviewed and finalised before launch.`},
+  refund:{title:'Refund / Cancellation Policy', body:`This Refund and Cancellation Policy is a placeholder template describing the general approach to refunds for digital products, which by nature are delivered instantly on purchase. The final policy — including any conditions for refunds or cancellations — will be defined and published before real transactions are processed.`},
+  'seller-terms':{title:'Seller Terms', body:`These Seller Terms are a placeholder template describing the general expectations for sellers on Schoolfy, including product quality, accurate listings, and compliance with platform guidelines. Commission structure, payout terms and approval processes will be finalised in a later phase.`},
+  license:{title:'Digital Product License / Usage Policy', body:`This License and Usage Policy is a placeholder template describing how digital products purchased on Schoolfy may generally be used, such as for personal or classroom use as specified per product. Specific license terms are set per product by individual sellers and will be clarified further as the platform develops.`},
+};
+function pageLegal(slug){
+  const doc = LEGAL[slug] || LEGAL.privacy;
+  return `<section class="container-w py-16 max-w-3xl">
+    <div class="flex flex-wrap gap-2 mb-8">
+      ${Object.keys(LEGAL).map(k=>`<a href="#/legal/${k}" class="btn btn-sm ${k===slug?'btn-primary':'btn-outline'}">${LEGAL[k].title}</a>`).join('')}
+    </div>
+    <h1 class="font-display text-3xl font-semibold ink mb-2">${doc.title}</h1>
+    <p class="text-xs ink-soft mb-6">Placeholder legal content — to be reviewed and customised before launch.</p>
+    <p class="ink-soft leading-relaxed">${doc.body}</p>
+  </section>`;
+}
+
+function pageSearch(params){
+  const q = (params.q||'').toLowerCase();
+  const list = PRODUCTS.filter(p=>p.title.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)||p.seller.toLowerCase().includes(q));
+  const cats = CATEGORIES.filter(c=>c.name.toLowerCase().includes(q));
+  return `<section class="container-w py-12">
+    <h1 class="font-display text-2xl font-semibold ink mb-1">Search results for "${params.q||''}"</h1>
+    <p class="ink-soft mb-8">${list.length} products, ${cats.length} categories found</p>
+    ${cats.length? `<div class="mb-8 flex flex-wrap gap-2">${cats.map(c=>`<a href="#/category/${c.slug}" class="btn btn-outline btn-sm">${c.icon} ${c.name}</a>`).join('')}</div>`:''}
+    ${productGrid(list)}
+  </section>`;
+}
+
+function page404(){
+  return `<section class="container-w py-24 text-center">
+    <div class="font-display text-5xl mb-4">404</div>
+    <p class="ink-soft mb-6">We couldn't find that page.</p>
+    <a href="#/" class="btn btn-primary">Back to Home</a>
+  </section>`;
+}
+</script>
+</body>
+</html>
